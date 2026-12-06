@@ -41,4 +41,40 @@ size = os.path.getsize(dst)
 assert size <= 1048576, f"entry.png is {size} bytes, over the 1 MiB gate"
 with open(dst, "rb") as f:
     assert f.read(2) == b"\xff\xd8", "entry.png is not a JPEG"
-print(f"wrote {dst} ({size} bytes)")
+
+
+def jpeg_dimensions(path):
+    """Return (width, height) of a JPEG by walking its markers to the
+    first Start-Of-Frame segment (SOF0/SOF1/SOF2...). A PNG IHDR read
+    does not work here: entry.png holds JPEG bytes, so the size must
+    come from the JPEG SOF marker, not from a PNG header."""
+    with open(path, "rb") as f:
+        data = f.read()
+    assert data[:2] == b"\xff\xd8", "not a JPEG (missing SOI marker)"
+    pos = 2
+    sof_markers = {0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7,
+                   0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF}
+    standalone = {0x01, 0xD8, 0xD9} | set(range(0xD0, 0xD8))
+    while pos + 1 < len(data):
+        assert data[pos] == 0xFF, f"bad marker prefix at offset {pos}"
+        marker = data[pos + 1]
+        if marker == 0xFF:  # fill byte, skip it
+            pos += 1
+            continue
+        if marker in standalone:
+            pos += 2
+            continue
+        seg_len = int.from_bytes(data[pos + 2:pos + 4], "big")
+        assert seg_len >= 2, f"bad segment length at offset {pos}"
+        if marker in sof_markers:
+            height = int.from_bytes(data[pos + 5:pos + 7], "big")
+            width = int.from_bytes(data[pos + 7:pos + 9], "big")
+            return width, height
+        pos += 2 + seg_len
+    raise AssertionError("no SOF marker found in JPEG")
+
+
+width, height = jpeg_dimensions(dst)
+assert width <= 1024 and height <= 1024, (
+    f"entry.png is {width}x{height}, over the 1024x1024 gate")
+print(f"wrote {dst} ({size} bytes, {width}x{height})")
