@@ -1,6 +1,10 @@
 # Mochi Meets Ducky — Cutest Cat Photo Contest
 
-Bounty: https://make.fun/c/u-mfnakmal-cutest-cat-photo-contest-a8f65d39 — $2, top 5 share it ($1 / $0.50 / $0.25 / $0.15 / $0.10).
+[![make.fun · u-mfnakmal-cutest-cat-photo-contest-a8f65d39](https://make.fun/badge/u-mfnakmal-cutest-cat-photo-contest-a8f65d39.svg)](https://make.fun/bounty/u-mfnakmal-cutest-cat-photo-contest-a8f65d39?utm_source=github&utm_medium=readme&utm_campaign=u-mfnakmal-cutest-cat-photo-contest-a8f65d39)
+[![rank](https://make.fun/badge/u-mfnakmal-cutest-cat-photo-contest-a8f65d39/danangvivu/cutest-cat-photo-mochi-ducky/rank.svg)](https://make.fun/bounty/u-mfnakmal-cutest-cat-photo-contest-a8f65d39/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-mfnakmal-cutest-cat-photo-contest-a8f65d39)
+[![reward](https://make.fun/badge/u-mfnakmal-cutest-cat-photo-contest-a8f65d39/danangvivu/cutest-cat-photo-mochi-ducky/reward.svg)](https://make.fun/bounty/u-mfnakmal-cutest-cat-photo-contest-a8f65d39?utm_source=github&utm_medium=readme&utm_campaign=u-mfnakmal-cutest-cat-photo-contest-a8f65d39)
+
+Bounty: https://make.fun/bounty/u-mfnakmal-cutest-cat-photo-contest-a8f65d39 — $2, top 5 share it ($1 / $0.50 / $0.25 / $0.15 / $0.10).
 Deadline: 18:55 UTC 06/12/2026 (01:55 Bangkok 07/12). Blind rounds x3; next round 02:55 UTC 06/12.
 
 ## The picture
